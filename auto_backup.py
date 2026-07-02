@@ -512,7 +512,9 @@ def upload_to_cloud(client, local_path):
         total_size += fsize
 
         try:
-            result = client.upload(fpath, date_folder_id, rename=fname)
+            # SDK的get_name()会自动追加原文件扩展名，所以rename只传不带扩展名的名字
+            rename_base = os.path.splitext(fname)[0] if os.path.splitext(fname)[1] else fname
+            result = client.upload(fpath, date_folder_id, rename=rename_base)
             uploaded += 1
             log(f'  OK {fname} ({fsize:,} bytes)')
         except Exception as e:
