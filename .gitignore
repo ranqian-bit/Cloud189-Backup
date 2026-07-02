@@ -1,0 +1,31 @@
+# 敏感配置文件（运行时生成，不纳入版本控制）
+/etc/backup_env
+/etc/backup_sson.enc
+/etc/backup_token.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 日志
+*.log
+
+# 临时备份目录
+/tmp/cloud_backup/
+/opt/backup/backup_*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
